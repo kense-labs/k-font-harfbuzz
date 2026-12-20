@@ -1,4 +1,4 @@
-namespace core;
+namespace font_harfbuzz_core;
 
 // '^' (94) represents combining mark (zero advance), '?' (63) represents missing glyph (.notdef)
 fn glyph_class(b: u8) -> i64 {

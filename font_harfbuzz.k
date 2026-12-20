@@ -1,7 +1,7 @@
 namespace font_harfbuzz;
 
 import std;
-import .internal.core;
+import .internal.font_harfbuzz_core;
 
 struct ShapeResult {
     ok:            bool = false,
@@ -32,7 +32,7 @@ fn shape_run(text: const u8[:], adv_px: i64) -> ShapeResult {
         } else {
             clusters += 1;
             adv += adv_px;
-            if core::glyph_class(b) == 2 {
+            if font_harfbuzz_core::glyph_class(b) == 2 {
                 missing += 1;
             }
         }
