@@ -11,13 +11,13 @@ struct ShapeResult {
     total_advance: i64  = 0,
 }
 
-fn harfbuzz_diagnostic(rc: i64) -> const u8[:] {
+inline fn harfbuzz_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_shape_params"; }
     return "unknown_error";
 }
 
-fn shape_run(text: const u8[:], adv_px: i64) -> ShapeResult {
+inline fn shape_run(text: const u8[:], adv_px: i64) -> ShapeResult {
     if text.len == 0 || adv_px <= 0 {
         return ShapeResult { ok: false, rc: 1, .. };
     }
